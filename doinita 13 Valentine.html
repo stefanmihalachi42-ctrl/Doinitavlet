@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Doinita </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            z-index: 10;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            color: #ff4d6d;
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .message {
+            font-size: 1.8rem;
+            color: #555;
+            margin-bottom: 40px;
+            line-height: 1.5;
+            padding: 0 10px;
+        }
+        
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .valentine-btn {
+            padding: 18px 40px;
+            font-size: 1.8rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+            min-width: 180px;
+        }
+        
+        #yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+        
+        #no-btn {
+            background-color: #6c757d;
+            color: white;
+            position: relative;
+        }
+        
+        .valentine-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .result {
+            display: none;
+            margin-top: 40px;
+            padding: 30px;
+            background-color: #fff0f3;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(255, 77, 109, 0.2);
+        }
+        
+        .result h2 {
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .result p {
+            font-size: 1.6rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .heart-icon {
+            color: #ff4d6d;
+            font-size: 2rem;
+            margin: 0 5px;
+        }
+        
+        
+        .heart-balloon {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: #ff4d6d;
+            transform: rotate(45deg);
+            border-radius: 10px;
+            z-index: 1;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.5s ease;
+        }
+        
+        .heart-balloon:before, .heart-balloon:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            background-color: #ff4d6d;
+            border-radius: 50%;
+        }
+        
+        .heart-balloon:before {
+            top: -30px;
+            left: 0;
+        }
+        
+        .heart-balloon:after {
+            top: 0;
+            left: -30px;
+        }
+        
+        .balloon-string {
+            position: absolute;
+            width: 2px;
+            height: 80px;
+            background-color: #ff4d6d;
+            bottom: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+       
+        footer {
+            margin-top: 20px;
+            color: white;
+            font-size: 1rem;
+            text-align: center;
+            padding: 10px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+        
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .message {
+                font-size: 1.5rem;
+            }
+            
+            .valentine-btn {
+                padding: 15px 30px;
+                font-size: 1.5rem;
+                min-width: 140px;
+            }
+            
+            .buttons-container {
+                gap: 20px;
+            }
+            
+            .container {
+                padding: 30px 20px;
+                margin-top: 10px;
+            }
+            
+            .result h2 {
+                font-size: 2rem;
+            }
+            
+            .result p {
+                font-size: 1.4rem;
+            }
+            
+            .heart-balloon {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .heart-balloon:before, .heart-balloon:after {
+                width: 40px;
+                height: 40px;
+            }
+            
+            .heart-balloon:before {
+                top: -20px;
+            }
+            
+            .heart-balloon:after {
+                left: -20px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .message {
+                font-size: 1.3rem;
+            }
+            
+            .valentine-btn {
+                padding: 12px 25px;
+                font-size: 1.3rem;
+                min-width: 120px;
+            }
+            
+            .buttons-container {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .result h2 {
+                font-size: 1.7rem;
+            }
+            
+            .result p {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Doinita GARABAJIU ANDREI vrei sa fii Valentiunul MEU ???????????</h1>
+        
+        <div class="message">
+            <p> Mi-a placut foarte tare de tine de cind team vazut prima oara (ochi mai ales) ;)</p>
+        </div>
+        
+        <div class="buttons-container">
+            <button id="yes-btn" class="valentine-btn">YES <i class="fas fa-heart"></i></button>
+            <button id="no-btn" class="valentine-btn">NO</button>
+        </div>
+        
+        <div id="result" class="result">
+            <h2>Alta varinta nu ai avut da oricum mersi ca ai acceptat acest contract  <i class="fas fa-heart heart-icon"></i></h2>
+            
+            <p>Ne vedem la VARA  <strong></strong>  <strong></strong></p>
+            <p>Apropo (WizzAiru nu zboara in Irlanda    :) <i class="fas fa-heart heart-icon"></i></p>
+LOVE YOUUU <i class="fas fa-heart" style="color: #ff4d6d;"></i> 
+        </div>
+    </div>
+    
+    <footer>
+        Facut cu  <i class="fas fa-heart" style="color: #ff4d6d;"></i> for you
+  LOVE YOUUU <i class="fas fa-heart" style="color: #ff4d6d;"></i> 
+    </footer>
+    
+    <!-- Heart balloons will be generated by JavaScript -->
+    
+    <script>
+        // Create heart balloons
+        const numHearts = 15;
+        const container = document.querySelector('.container');
+        
+        for (let i = 0; i < numHearts; i++) {
+            createHeartBalloon(i);
+        }
+        
+        function createHeartBalloon(id) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-balloon';
+            heart.id = 'heart-' + id;
+            
+            // Random position
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            
+            // Random size variation
+            const size = 40 + Math.random() * 40;
+            
+            // Random color variation
+            const r = 255;
+            const g = Math.floor(77 + Math.random() * 50);
+            const b = Math.floor(109 + Math.random() * 50);
+            
+            heart.style.left = left + 'vw';
+            heart.style.top = top + 'vh';
+            heart.style.width = size + 'px';
+            heart.style.height = size + 'px';
+            heart.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+            
+            // Add string
+            const string = document.createElement('div');
+            string.className = 'balloon-string';
+            string.style.height = (size * 1.5) + 'px';
+            string.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+            
+            heart.appendChild(string);
+            document.body.appendChild(heart);
+            
+            // Animate the heart balloon
+            animateHeart(heart);
+        }
+        
+        // Animate heart balloons
+        function animateHeart(heart) {
+            // Random movement
+            const moveX = (Math.random() - 0.5) * 40;
+            const moveY = (Math.random() - 0.5) * 40;
+            
+            // Animate
+            let x = parseFloat(heart.style.left);
+            let y = parseFloat(heart.style.top);
+            let xDirection = Math.random() > 0.5 ? 1 : -1;
+            let yDirection = Math.random() > 0.5 ? 1 : -1;
+            let xSpeed = 0.05 + Math.random() * 0.05;
+            let ySpeed = 0.05 + Math.random() * 0.05;
+            
+            function moveHeart() {
+                // Bounce off edges
+                if (x >= 100 || x <= 0) xDirection *= -1;
+                if (y >= 100 || y <= 0) yDirection *= -1;
+                
+                x += xSpeed * xDirection;
+                y += ySpeed * yDirection;
+                
+                heart.style.left = x + 'vw';
+                heart.style.top = y + 'vh';
+                
+                requestAnimationFrame(moveHeart);
+            }
+            
+            moveHeart();
+        }
+        
+        // Button interactions
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const resultDiv = document.getElementById('result');
+        const buttonsContainer = document.querySelector('.buttons-container');
+        
+        // When yes is clicked
+        yesBtn.addEventListener('click', function() {
+            resultDiv.style.display = 'block';
+            buttonsContainer.style.display = 'none';
+            
+            // Create celebration hearts
+            for (let i = 0; i < 20; i++) {
+                createCelebrationHeart();
+            }
+        });
+        
+        // When no is hovered or clicked, move it away
+        noBtn.addEventListener('mouseover', moveNoButton);
+        noBtn.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+        
+        noBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            moveNoButton();
+        });
+        
+        function moveNoButton() {
+            // Get container dimensions
+            const containerRect = document.querySelector('.container').getBoundingClientRect();
+            const buttonRect = noBtn.getBoundingClientRect();
+            
+            // Calculate max positions within container
+            const maxX = containerRect.width - buttonRect.width - 20;
+            const maxY = containerRect.height - buttonRect.height - 20;
+            
+            // Generate random position within container
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            // Move the button
+            noBtn.style.position = 'absolute';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+        
+        // Create celebration hearts
+        function createCelebrationHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            heart.style.position = 'fixed';
+            heart.style.color = '#ff4d6d';
+            heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.top = '100vh';
+            heart.style.zIndex = '100';
+            heart.style.opacity = '0.8';
+            
+            document.body.appendChild(heart);
+            
+            // Animate falling with random motion
+            const animationDuration = 2 + Math.random() * 3;
+            const horizontalMovement = (Math.random() - 0.5) * 200;
+            
+            const keyframes = [
+                { transform: 'translateY(0) rotate(0deg)', opacity: 0.8 },
+                { transform: `translateY(-80vh) translateX(${horizontalMovement}px) rotate(${360 * 2}deg)`, opacity: 0 }
+            ];
+            
+            const options = {
+                duration: animationDuration * 1000,
+                easing: 'cubic-bezier(0.215, 0.61, 0.355, 1)'
+            };
+            
+            heart.animate(keyframes, options).onfinish = () => {
+                document.body.removeChild(heart);
+            };
+        }
+        
+        // Ensure mobile responsiveness
+        window.addEventListener('resize', function() {
+            // Reset no button position on resize
+            noBtn.style.position = '';
+            noBtn.style.left = '';
+            noBtn.style.top = '';
+        });
+    </script>
+</body>
+</html>
